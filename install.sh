@@ -34,17 +34,17 @@ main() {
     trap 'if [ -n "$TTY_STATE" ]; then stty "$TTY_STATE" <&3; fi; rm -rf "$TMP"' 0
     trap 'exit 1' HUP INT TERM
 
-    echo '[1/4] Flyline kompilieren ...'
+    echo '[1/5] Flyline kompilieren ...'
     git clone --depth 1 https://github.com/HalFrgrd/flyline.git "$TMP/flyline"
     (cd "$TMP/flyline" && cargo build --release --locked)
 
-    echo '[2/4] Dateien herunterladen ...'
+    echo '[2/5] Dateien herunterladen ...'
     for file in .bashrc-extend flyline-git-branch flyline-openai; do
         curl -fsSL "$BASE_URL/$file" -o "$TMP/$file"
         bash -n "$TMP/$file"
     done
 
-    echo '[3/4] KI-Konfiguration ...'
+    echo '[3/5] KI-Konfiguration ...'
     if [ -f "$ENV_FILE" ]; then
         printf 'Vorhandene KI-Konfiguration ersetzen? [j/N] ' >&4
         IFS= read -r answer <&3
@@ -71,7 +71,7 @@ main() {
             ;;
     esac
 
-    echo '[4/4] Installation ...'
+    echo '[4/5] Installation ...'
     mkdir -p "$BIN_DIR" "$LIB_DIR" "$CONFIG_DIR"
     install -m 644 "$TMP/flyline/target/release/libflyline.so" "$LIB_DIR/libflyline.so"
     install -m 644 "$TMP/.bashrc-extend" "$HOME/.bashrc-extend"
